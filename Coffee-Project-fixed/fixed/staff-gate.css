@@ -1,0 +1,61 @@
+/* ===== Cổng nhân viên ===== */
+#sg{position:fixed;inset:0;z-index:80;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:#1d130e;color:#f0e0c6;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#sg,#sg *{box-sizing:border-box}
+#sg.on{opacity:1;visibility:visible}
+#sg .sg-side{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:56px 48px}
+#sg .sg-side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 50%;filter:contrast(1.05) saturate(1.05)}
+#sg .sg-side::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(29,19,14,.15) 0%,rgba(29,19,14,.55) 55%,rgba(29,19,14,.92) 100%)}
+#sg .sg-side>div{position:relative;z-index:1}
+#sg .sg-side p.sg-logo{font-family:'Yellowtail',cursive!important;font-weight:400;font-size:clamp(3rem,6vw,4.6rem);line-height:1;color:#f0c88c;margin:0}
+#sg .sg-side p.sg-logo small{display:block;font-family:'Josefin Sans',sans-serif!important;font-weight:600;font-size:.9rem;letter-spacing:.7em;color:#d9a35f;margin-top:6px}
+#sg .sg-side h1{font-family:'Cormorant Garamond',serif!important;font-weight:700;font-size:clamp(1.7rem,3vw,2.4rem);margin:22px 0 8px;color:#f6ecda}
+#sg .sg-side p{margin:0;max-width:36ch;opacity:.85;font-size:.92rem;line-height:1.55}
+#sg .sg-main{position:relative;display:flex;align-items:center;justify-content:center;padding:32px 20px;overflow:auto;background:radial-gradient(circle at 85% 10%,rgba(196,105,58,.18),transparent 55%),#2a1b14}
+#sg .sg-card{width:100%;max-width:420px}
+#sg h2{font-family:'Cormorant Garamond',serif!important;font-weight:700;font-size:2rem;margin:0 0 4px;color:#f0c88c}
+#sg .sub{color:#c9b498;margin:0 0 22px;font-size:.92rem}
+#sg label{display:block;font-weight:600;font-size:.85rem;margin:0 0 6px;color:#e6c995}
+#sg .field{margin-bottom:15px}
+#sg .inp{position:relative}
+#sg input{width:100%;font:inherit;font-size:.95rem;color:#f6ecda;background:#35241b;border:1.5px solid #5a4030;border-radius:10px;padding:12px 14px;outline:0}
+#sg input::placeholder{color:#8f7a64}
+#sg input:focus{border-color:#d9a35f;box-shadow:0 0 0 3px rgba(217,163,95,.22)}
+#sg .inp input{padding-right:78px}
+#sg .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:#d9a35f;font-size:.8rem;padding:6px 10px;cursor:pointer;border-radius:6px}
+#sg .btn{width:100%;font-weight:700;font-size:.95rem;border-radius:999px;padding:13px;cursor:pointer;margin-top:4px;border:1.5px solid transparent;transition:filter .15s,transform .1s}
+#sg .btn:active{transform:scale(.98)}
+#sg .btn.pri{background:#c4693a;color:#fff8ec;box-shadow:0 6px 16px rgba(196,105,58,.35)}
+#sg .btn.pri:hover{filter:brightness(1.1)}
+#sg .btn.ghost{background:transparent;color:#f4e6cf;border-color:#f4e6cf}
+#sg .btn.ghost:hover{background:rgba(244,230,207,.1)}
+#sg .btn+.btn{margin-top:10px}
+#sg .row{display:flex;justify-content:space-between;gap:12px;margin:16px 0 0;font-size:.88rem;flex-wrap:wrap;color:#c9b498}
+#sg a.lnk{color:#f0c88c;font-weight:600;cursor:pointer;background:none;border:0;padding:0;text-decoration:none}
+#sg a.lnk:hover{text-decoration:underline}
+#sg .msg{min-height:1.3em;font-size:.88rem;margin:0 0 10px;line-height:1.4}
+#sg .msg.err{color:#ff9d8f}#sg .msg.ok{color:#8fe0b0}
+#sg .info{border:1px solid #5a4030;border-radius:14px;padding:6px 16px;margin:0 0 20px;background:#35241b}
+#sg .info div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:.92rem}
+#sg .info div+div{border-top:1px solid #4a3326}
+#sg .info span{color:#c9b498}
+#sg .fine{color:#a08a72;font-size:.78rem;margin-top:22px;line-height:1.5}
+#sg .sg-close{position:absolute;top:14px;right:16px;z-index:3;background:rgba(244,230,207,.08);color:#f4e6cf;border:1px solid rgba(244,230,207,.3);border-radius:999px;padding:8px 14px;font-size:.8rem;cursor:pointer}
+#sg .sg-close:hover{background:rgba(244,230,207,.18)}
+#sg [hidden]{display:none!important}
+#sg :focus-visible{outline:3px solid #d9a35f;outline-offset:2px}
+@media(max-width:760px){#sg{grid-template-columns:1fr;grid-template-rows:150px 1fr;overflow:auto}#sg .sg-side{padding:18px 22px;justify-content:flex-end}#sg .sg-side h1,#sg .sg-side p{display:none}#sg .sg-side p.sg-logo{font-size:2.6rem}#sg .sg-side p.sg-logo small{font-size:.7rem;margin-top:2px}#sg .sg-main{align-items:flex-start;padding:26px 18px 40px}}
+
+/* ===== v2: tab, danh sách quản lý nhân sự ===== */
+#sg select{width:100%;font:inherit;font-size:.95rem;color:#f6ecda;background:#35241b;border:1.5px solid #5a4030;border-radius:10px;padding:12px 14px;outline:0}
+#sg .sg-tabs{display:flex;gap:4px;padding:4px;background:#35241b;border-radius:999px;margin:0 0 18px}
+#sg .sg-tabs button{flex:1;border:0;background:none;color:#c9b498;font-weight:700;font-size:.82rem;padding:9px 6px;border-radius:999px;cursor:pointer}
+#sg .sg-tabs button.on{background:#c4693a;color:#fff8ec}
+#sg .sg-h3{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#d9a35f;margin:18px 0 8px}
+#sg .sg-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#sg .sg-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#35241b;border:1px solid #5a4030;border-radius:12px;padding:10px 12px}
+#sg .sg-list li.none{color:#a08a72;font-size:.85rem;justify-content:center}
+#sg .sg-list b{display:block;color:#f6ecda;font-size:.9rem}#sg .sg-list small{color:#c9b498;font-size:.74rem}
+#sg .sg-list .mb{display:flex;gap:6px;flex-wrap:wrap}
+#sg .sg-list button{border:1px solid #7b6552;background:none;color:#f4e6cf;border-radius:8px;padding:6px 10px;font-size:.74rem;font-weight:700;cursor:pointer}
+#sg .sg-list button.pri{background:#c4693a;border-color:#c4693a;color:#fff8ec}#sg .sg-list button.danger{border-color:#b4401e;color:#ff9d8f}
+#sg .tmpbox{display:block;padding:12px 14px;font-size:.85rem}#sg .tmpbox code{font:800 1.1rem monospace;color:#f0c88c;letter-spacing:.1em}

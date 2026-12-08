@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Đăng nhập · Caffeteria Box</title>
+        <link rel="icon" type="image/png" href="assets/logo-cat.png">
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+        <style>
+            * {
+                box-sizing: border-box
+            }
+
+            body,body[data-theme=dark] {
+                --bg: #1a100b;
+                --card: #2f2018;
+                --ink: #f6ecda;
+                --mut: #c9b498;
+                --line: #5a4030;
+                --acc: #c4693a;
+                --acc2: #f0c88c;
+                --onacc: #fff8ec;
+                --in: #35241b;
+                --ok: #7fd1a0;
+                --er: #ff9d8f;
+                --side: linear-gradient(160deg,#3a2418,#150b07)
+            }
+
+            body[data-theme=cream] {
+                --bg: #f6efe3;
+                --card: #fffaf1;
+                --ink: #2a1b14;
+                --mut: #7a6858;
+                --line: #e2d6c3;
+                --acc: #c4693a;
+                --acc2: #a0562f;
+                --onacc: #fff;
+                --in: #fff;
+                --ok: #2e7d4f;
+                --er: #b4321f;
+                --side: linear-gradient(160deg,#ead9bd,#f6efe3)
+            }
+
+            body[data-theme=glass] {
+                --bg: #0f1a1c;
+                --card: rgba(255,255,255,.1);
+                --ink: #f2f7f5;
+                --mut: #b6c8c4;
+                --line: rgba(255,255,255,.22);
+                --acc: #e08a52;
+                --acc2: #ffd6a8;
+                --onacc: #1a0f08;
+                --in: rgba(255,255,255,.08);
+                --ok: #8be0b0;
+                --er: #ffab9c;
+                --side: transparent;
+                background: radial-gradient(circle at 15% 20%,#e08a5266,transparent 45%),radial-gradient(circle at 85% 80%,#2f8f8a66,transparent 45%),#0f1a1c
+            }
+
+            body {
+                margin: 0;
+                font: 15px/1.5 Montserrat,system-ui,sans-serif;
+                background: var(--bg);
+                color: var(--ink)
+            }
+
+            #sg {
+                min-height: 100dvh;
+                display: grid;
+                grid-template-columns: 5fr 6fr
+            }
+
+            .sg-top {
+                position: fixed;
+                inset: 0 0 auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
+                flex-wrap: wrap;
+                padding: 14px 18px;
+                z-index: 5
+            }
+
+            .sg-close,.th {
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-radius: 99px;
+                backdrop-filter: blur(8px)
+            }
+
+            .sg-close {
+                color: var(--ink);
+                text-decoration: none;
+                font-weight: 700;
+                font-size: .8rem;
+                padding: 8px 14px
+            }
+
+            .th {
+                display: flex;
+                gap: 4px;
+                padding: 4px
+            }
+
+            .th button {
+                border: 0;
+                background: none;
+                color: var(--mut);
+                font: 700 .72rem Montserrat,sans-serif;
+                padding: 7px 11px;
+                border-radius: 99px;
+                cursor: pointer
+            }
+
+            .th button.on {
+                background: var(--acc);
+                color: var(--onacc)
+            }
+
+            .sg-side {
+                background: var(--side);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: 14px;
+                padding: 96px 48px 48px
+            }
+
+            .sg-logo {
+                font: 700 2rem 'Cormorant Garamond',serif;
+                margin: 0;
+                color: var(--acc2)
+            }
+
+            .sg-logo small {
+                display: block;
+                font: 700 .7rem Montserrat,sans-serif;
+                letter-spacing: .5em
+            }
+
+            .sg-side h1 {
+                font: 700 2.5rem/1.1 'Cormorant Garamond',serif;
+                margin: 0
+            }
+
+            .sg-side>div>p:not(.sg-logo) {
+                color: var(--mut);
+                max-width: 36ch
+            }
+
+            .sg-pts {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                display: grid;
+                gap: 8px;
+                color: var(--mut);
+                font-size: .84rem
+            }
+
+            .sg-main {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 14px;
+                padding: 84px 20px 32px
+            }
+
+            .sg-card {
+                width: min(440px,100%);
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-radius: 24px;
+                padding: 28px 24px;
+                box-shadow: 0 30px 60px #0004;
+                backdrop-filter: blur(14px)
+            }
+
+            .sg-card h2 {
+                font: 700 1.7rem 'Cormorant Garamond',serif;
+                margin: 0 0 4px
+            }
+
+            .sub {
+                margin: 0 0 16px;
+                color: var(--mut);
+                font-size: .84rem
+            }
+
+            .field {
+                margin-bottom: 12px
+            }
+
+            .field label {
+                display: block;
+                font-size: .74rem;
+                font-weight: 700;
+                margin-bottom: 5px;
+                color: var(--mut)
+            }
+
+            .sg-card input:not([type=checkbox]),.sg-card select {
+                width: 100%;
+                font: inherit;
+                color: var(--ink);
+                background: var(--in);
+                border: 1.5px solid var(--line);
+                border-radius: 12px;
+                padding: 12px 14px;
+                outline: 0
+            }
+
+            .sg-card input:focus,.sg-card select:focus {
+                border-color: var(--acc);
+                box-shadow: 0 0 0 3px #c4693a33
+            }
+
+            .inp {
+                position: relative
+            }
+
+            .inp input {
+                padding-right: 64px!important
+            }
+
+            .eye {
+                position: absolute;
+                right: 8px;
+                top: 50%;
+                transform: translateY(-50%);
+                border: 0;
+                background: none;
+                color: var(--acc2);
+                font-weight: 700;
+                font-size: .74rem;
+                cursor: pointer
+            }
+
+            .ck {
+                display: flex;
+                gap: 8px;
+                align-items: center;
+                font-size: .76rem;
+                color: var(--mut);
+                margin: 2px 0 8px;
+                cursor: pointer
+            }
+
+            .btn {
+                display: block;
+                width: 100%;
+                border: 1.5px solid var(--line);
+                background: none;
+                color: var(--ink);
+                border-radius: 14px;
+                padding: 13px;
+                font: 800 .88rem Montserrat,sans-serif;
+                cursor: pointer;
+                margin-top: 8px
+            }
+
+            .btn.pri {
+                background: var(--acc);
+                border-color: var(--acc);
+                color: var(--onacc);
+                box-shadow: 0 8px 18px #c4693a55
+            }
+
+            .btn:hover {
+                filter: brightness(1.1)
+            }
+
+            .btn:disabled {
+                opacity: .6
+            }
+
+            .msg {
+                min-height: 1.2em;
+                margin: 4px 0;
+                font-size: .78rem;
+                font-weight: 700
+            }
+
+            .msg.err {
+                color: var(--er)
+            }
+
+            .msg.ok {
+                color: var(--ok)
+            }
+
+            .fine {
+                font-size: .72rem;
+                color: var(--mut);
+                margin: 12px 0 0
+            }
+
+            .row {
+                margin-top: 14px
+            }
+
+            .lnk,.skip {
+                color: var(--acc2);
+                font-size: .78rem;
+                font-weight: 700;
+                cursor: pointer;
+                text-decoration: none
+            }
+
+            .pick {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px
+            }
+
+            .pk {
+                border: 1.5px solid var(--line);
+                background: var(--in);
+                color: var(--ink);
+                border-radius: 18px;
+                padding: 18px 10px;
+                cursor: pointer;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 4px;
+                text-align: center;
+                font-family: inherit;
+                transition: .2s
+            }
+
+            .pk:hover {
+                border-color: var(--acc);
+                transform: translateY(-3px)
+            }
+
+            .pk span {
+                font-size: 2rem
+            }
+
+            .pk b {
+                font-size: .95rem
+            }
+
+            .pk small {
+                color: var(--mut);
+                font-size: .7rem
+            }
+
+            .skip {
+                display: block;
+                text-align: center;
+                margin-top: 16px
+            }
+
+            .sg-tabs {
+                display: flex;
+                gap: 4px;
+                padding: 4px;
+                background: var(--in);
+                border-radius: 99px;
+                margin: 0 0 18px
+            }
+
+            .sg-tabs button {
+                flex: 1;
+                border: 0;
+                background: none;
+                color: var(--mut);
+                font: 700 .8rem Montserrat,sans-serif;
+                padding: 9px 6px;
+                border-radius: 99px;
+                cursor: pointer
+            }
+
+            .sg-tabs button.on {
+                background: var(--acc);
+                color: var(--onacc)
+            }
+
+            .info {
+                display: grid;
+                gap: 8px;
+                margin-bottom: 12px
+            }
+
+            .info div {
+                display: flex;
+                justify-content: space-between;
+                background: var(--in);
+                border-radius: 12px;
+                padding: 10px 12px;
+                font-size: .84rem
+            }
+
+            .info span {
+                color: var(--mut)
+            }
+
+            .str {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-top: 6px;
+                font-size: .7rem;
+                color: var(--mut)
+            }
+
+            .str i {
+                flex: 1;
+                height: 4px;
+                border-radius: 4px;
+                background: var(--line);
+                position: relative;
+                overflow: hidden
+            }
+
+            .str i:after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                width: calc(var(--w,0)*25%);
+                background: var(--acc)
+            }
+
+            .sg-h3 {
+                font-size: .74rem;
+                letter-spacing: .14em;
+                text-transform: uppercase;
+                color: var(--acc2);
+                margin: 18px 0 8px
+            }
+
+            .sg-list {
+                list-style: none;
+                margin: 0 0 8px;
+                padding: 0;
+                display: grid;
+                gap: 8px
+            }
+
+            .sg-list li {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 10px;
+                flex-wrap: wrap;
+                background: var(--in);
+                border: 1px solid var(--line);
+                border-radius: 12px;
+                padding: 10px 12px
+            }
+
+            .sg-list li.none {
+                color: var(--mut);
+                font-size: .82rem;
+                justify-content: center
+            }
+
+            .sg-list b {
+                display: block;
+                font-size: .88rem
+            }
+
+            .sg-list small {
+                color: var(--mut);
+                font-size: .72rem
+            }
+
+            .mb {
+                display: flex;
+                gap: 6px;
+                flex-wrap: wrap
+            }
+
+            .sg-list button {
+                border: 1px solid var(--line);
+                background: none;
+                color: var(--ink);
+                border-radius: 8px;
+                padding: 6px 10px;
+                font-size: .72rem;
+                font-weight: 700;
+                cursor: pointer
+            }
+
+            .sg-list .pri {
+                background: var(--acc);
+                border-color: var(--acc);
+                color: var(--onacc)
+            }
+
+            .sg-list .danger {
+                border-color: var(--er);
+                color: var(--er)
+            }
+
+            .tmpbox {
+                display: block!important;
+                font-size: .84rem
+            }
+
+            .tmpbox code {
+                font: 800 1.1rem monospace;
+                color: var(--acc2);
+                letter-spacing: .1em
+            }
+
+            .demo {
+                width: min(440px,100%);
+                font-size: .72rem;
+                color: var(--mut);
+                border: 1px dashed var(--line);
+                border-radius: 14px;
+                padding: 10px 14px;
+                text-align: center
+            }
+
+            .demo code {
+                cursor: pointer;
+                color: var(--acc2);
+                font-weight: 800
+            }
+
+            .toast {
+                position: fixed;
+                left: 50%;
+                bottom: 24px;
+                transform: translateX(-50%);
+                background: var(--acc);
+                color: var(--onacc);
+                padding: 10px 18px;
+                border-radius: 99px;
+                font-weight: 700;
+                font-size: .82rem;
+                z-index: 20
+            }
+
+            .toast.error {
+                background: #b4321f
+            }
+
+            @media(max-width: 860px) {
+                #sg {
+                    grid-template-columns:1fr
+                }
+
+                .sg-side {
+                    padding: 78px 24px 4px
+                }
+
+                .sg-pts {
+                    display: none
+                }
+
+                .sg-side h1 {
+                    font-size: 1.7rem
+                }
+
+                .sg-main {
+                    justify-content: flex-start;
+                    padding-top: 16px
+                }
+            }
+        </style>
+    </head>
+    <body data-theme="dark">
+        <div id="sg">
+            <nav class="sg-top">
+                <a class="sg-close" href="index.html">← Về menu khách</a>
+                <div class="th" role="group" aria-label="Chọn giao diện">
+                    <button type="button" data-th="dark">Cà phê đen</button>
+                    <button type="button" data-th="cream">Kem sáng</button>
+                    <button type="button" data-th="glass">Kính mờ</button>
+                </div>
+            </nav>
+            <aside class="sg-side">
+                <div>
+                    <p class="sg-logo" aria-label="Caffeteria Box">
+                        Caffeteria<small>BOX</small>
+                    </p>
+                    <h1>Tài khoản</h1>
+                    <p>Chọn loại tài khoản.</p>
+                </div>
+                <ul class="sg-pts">
+                    <li>☕ Khách: lưu thông tin, xem lại đơn đã đặt</li>
+                    <li>🧑‍🍳 Nhân viên: quầy POS, đơn hàng, báo cáo</li>
+                    <li>🔑 Quản trị viên cấp mã để nhân viên vào làm</li>
+                </ul>
+            </aside>
+            <main class="sg-main">
+                <div class="sg-card" id="sg-card"></div>
+                <div class="demo">
+                    Bản demo · bấm để điền mã: chủ quán <code data-f="f-code">CAFFETERIA-OWNER</code>
+                    · nhân viên <code data-f="f-sc">NV-DEMO</code>
+                </div>
+            </main>
+        </div>
+        <script src="staff-gate.js"></script>
+        <script>
+            window.showToast = function(t, k) {
+                var d = document.createElement('div');
+                d.className = 'toast ' + (k || '');
+                d.textContent = t;
+                document.body.appendChild(d);
+                setTimeout(function() {
+                    d.remove()
+                }, 3200)
+            }
+            ;
+            (function() {
+                var b = document.body, K = 'caff_auth_theme', t;
+                try {
+                    t = localStorage.getItem(K)
+                } catch (e) {}
+                b.dataset.theme = t || 'dark';
+                function mark() {
+                    [].forEach.call(document.querySelectorAll('.th button'), function(x) {
+                        x.classList.toggle('on', x.dataset.th === b.dataset.theme)
+                    })
+                }
+                mark();
+                document.querySelector('.th').addEventListener('click', function(e) {
+                    var x = e.target.closest('[data-th]');
+                    if (!x)
+                        return;
+                    b.dataset.theme = x.dataset.th;
+                    try {
+                        localStorage.setItem(K, x.dataset.th)
+                    } catch (_) {}
+                    mark()
+                });
+                document.querySelector('.demo').addEventListener('click', function(e) {
+                    var c = e.target.closest('code');
+                    if (!c)
+                        return;
+                    var f = document.getElementById(c.dataset.f);
+                    if (f) {
+                        f.value = c.textContent;
+                        f.focus()
+                    } else if (navigator.clipboard)
+                        navigator.clipboard.writeText(c.textContent)
+                });
+                document.addEventListener('input', function(e) {
+                    var t = e.target;
+                    if (t.id !== 'f-pw' || !t.form || ['c-reg', 's-reg', 's-owner', 'chg'].indexOf(t.form.dataset.f) < 0)
+                        return;
+                    var v = t.value
+                      , s = 0;
+                    if (v.length >= 8)
+                        s++;
+                    if (/[A-Z]/.test(v) && /[a-z]/.test(v))
+                        s++;
+                    if (/\d/.test(v))
+                        s++;
+                    if (/[^\w\s]/.test(v) || v.length >= 12)
+                        s++;
+                    var f = t.closest('.field')
+                      , b2 = f.querySelector('.str');
+                    if (!b2) {
+                        b2 = document.createElement('div');
+                        b2.className = 'str';
+                        b2.innerHTML = '<i></i><span></span>';
+                        f.appendChild(b2)
+                    }
+                    b2.firstChild.style.setProperty('--w', v ? s : 0);
+                    b2.lastChild.textContent = v ? ['Yếu', 'Yếu', 'Trung bình', 'Khá', 'Mạnh'][s] : ''
+                })
+            }
+            )();
+        </script>
+    </body>
+</html>

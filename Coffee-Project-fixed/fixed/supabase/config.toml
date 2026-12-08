@@ -1,0 +1,4 @@
+project_id = "coffee-project"
+
+[functions.manage-staff]
+verify_jwt = true

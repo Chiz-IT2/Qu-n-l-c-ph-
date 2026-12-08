@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tạo mã QR từng bàn · Caffeteria Box</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root{font-family:Arial,sans-serif;color:#2d211b;background:#f8f5ef}
+    *{box-sizing:border-box}
+    body{max-width:1100px;margin:0 auto;padding:24px}
+    h1{margin:0 0 8px;font-size:1.7rem}
+    p{line-height:1.5}
+    .panel{padding:20px;background:#fff;border:1px solid #e8dfd3;border-radius:16px;box-shadow:0 8px 24px #3925140d}
+    label{display:block;margin:16px 0 6px;font-weight:700}
+    input{width:100%;padding:12px;border:1px solid #cfc2b2;border-radius:9px;font-size:1rem}
+    button,.download{display:inline-block;margin-top:14px;padding:11px 16px;border:0;border-radius:9px;background:#805333;color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+    button:disabled{opacity:.55;cursor:wait}
+    .note{color:#66574b;font-size:.92rem}
+    #status{min-height:1.4em;font-weight:700}
+    #results{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:20px}
+    .card{padding:16px;background:#fff;border:1px solid #e8dfd3;border-radius:14px;text-align:center;break-inside:avoid}
+    .card h2{margin:0 0 10px;font-size:1.1rem}
+    .qr{display:flex;justify-content:center;min-height:256px}
+    .qr canvas,.qr img{width:256px;height:256px;image-rendering:pixelated}
+    .download{margin-top:12px}
+    @media print{
+      body{max-width:none;padding:0;background:#fff}
+      .panel,.download{display:none!important}
+      #results{grid-template-columns:repeat(4,1fr);gap:10px}
+      .card{border:1px solid #aaa;padding:8px}
+      .qr canvas,.qr img{width:180px;height:180px}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <h1>Tạo mã QR cho từng bàn</h1>
+      <p>Mỗi mã sẽ mở trang menu và tự chọn đúng tầng, bàn. Tạo xong, bấm <b>Tải PNG</b> trên từng thẻ để lưu ảnh riêng; có thể in toàn bộ trang để làm bảng QR.</p>
+      <label for="menu-url">URL trang menu công khai (index.html)</label>
+      <input id="menu-url" type="url" autocomplete="url" placeholder="https://ten-quan.example/index.html">
+      <p class="note">Dùng địa chỉ website khách mở được trên điện thoại. Không dùng đường dẫn file:// hoặc localhost.</p>
+      <button id="generate" type="button">Tạo 45 mã QR</button>
+      <button id="print" type="button" hidden>In toàn bộ QR</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+    <section id="results" aria-label="Mã QR theo bàn"></section>
+  </main>
+  <script>
+    (function () {
+      'use strict';
+      var FLOORS = [15, 10, 10, 10];
+      var FLOOR_NAMES = ['Tầng 1', 'Tầng 2', 'Tầng 3', 'Sân thượng'];
+      var input = document.getElementById('menu-url');
+      var generate = document.getElementById('generate');
+      var print = document.getElementById('print');
+      var results = document.getElementById('results');
+      var status = document.getElementById('status');
+
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        input.value = new URL('index.html', location.href).href;
+      }
+
+      function tableUrl(base, floor, table) {
+        var url = new URL(base);
+        url.searchParams.delete('ban');
+        url.searchParams.delete('tang');
+        url.searchParams.set('table', floor + '-' + table);
+        url.hash = '';
+        return url.href;
+      }
+
+      function makeCard(floor, table, base) {
+        var label = FLOOR_NAMES[floor - 1] + ' · Bàn ' + String(table).padStart(2, '0');
+        var card = document.createElement('article');
+        card.className = 'card';
+        var title = document.createElement('h2');
+        title.textContent = label;
+        var holder = document.createElement('div');
+        holder.className = 'qr';
+        var link = document.createElement('a');
+        link.className = 'download';
+        link.textContent = 'Tải PNG';
+        link.download = 'qr-tang-' + floor + '-ban-' + String(table).padStart(2, '0') + '.png';
+        card.appendChild(title);
+        card.appendChild(holder);
+        card.appendChild(link);
+        results.appendChild(card);
+
+        new QRCode(holder, {
+          text: tableUrl(base, floor, table),
+          width: 256,
+          height: 256,
+          colorDark: '#1d1713',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+        var image = holder.querySelector('canvas') || holder.querySelector('img');
+        if (!image) throw new Error('Không tạo được ảnh QR cho ' + label + '.');
+        link.href = image.tagName === 'CANVAS' ? image.toDataURL('image/png') : image.src;
+      }
+
+      generate.addEventListener('click', function () {
+        var base;
+        try {
+          base = new URL(input.value.trim());
+          if (base.protocol !== 'https:' && base.protocol !== 'http:') throw new Error();
+        } catch (error) {
+          status.textContent = 'Vui lòng nhập URL http:// hoặc https:// mà khách có thể truy cập.';
+          return;
+        }
+        if (typeof QRCode === 'undefined') {
+          status.textContent = 'Không tải được thư viện tạo QR. Hãy kiểm tra kết nối Internet rồi thử lại.';
+          return;
+        }
+        generate.disabled = true;
+        results.replaceChildren();
+        try {
+          FLOORS.forEach(function (count, floorIndex) {
+            for (var table = 1; table <= count; table++) makeCard(floorIndex + 1, table, base.href);
+          });
+          status.textContent = 'Đã tạo 45 mã QR. Mỗi ảnh PNG có thể tải riêng; URL bàn 01 tầng 1 đến bàn 10 sân thượng đã được gắn đúng.';
+          print.hidden = false;
+        } catch (error) {
+          results.replaceChildren();
+          print.hidden = true;
+          status.textContent = error.message || 'Không thể tạo mã QR.';
+        } finally {
+          generate.disabled = false;
+        }
+      });
+
+      print.addEventListener('click', function () { window.print(); });
+    })();
+  </script>
+</body>
+</html>
